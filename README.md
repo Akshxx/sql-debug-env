@@ -117,7 +117,6 @@ pip install -e ".[server,inference,dev]"
 python -m uvicorn server.app:app --host 0.0.0.0 --port 7860
 
 # in another terminal — run the baseline agent
-# in another terminal — run the baseline agent
 export API_BASE_URL="https://integrate.api.nvidia.com/v1"   # or any OpenAI-compatible endpoint
 export MODEL_NAME="meta/llama-3.3-70b-instruct"             # NVIDIA NIM model name
 export HF_TOKEN="your-nvidia-or-hf-api-key-here"           # required — no default
@@ -185,7 +184,6 @@ sql-debug-env/
 ## Baseline scores
 
 Evaluated using NVIDIA NIM (OpenAI-compatible API) with LLaMA 3.3 70B Instruct.
-
 Scores are computed as best reward across all steps per task (0.0–1.0 scale):
 
 | Model | fix_syntax | fix_join | optimize_query | Avg |
