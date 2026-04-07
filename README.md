@@ -187,6 +187,7 @@ Haven't run these yet — will fill in after the first round of evals.
 
 | Model | fix_syntax | fix_join | optimize_query | Avg |
 |-------|-----------|----------|---------------|-----|
+| NVIDIA NIM Llama-3.3-70b | — | — | — | — |
 | GPT-4o | — | — | — | — |
 | GPT-4o-mini | — | — | — | — |
 | Claude 3.5 Sonnet | — | — | — | — |
