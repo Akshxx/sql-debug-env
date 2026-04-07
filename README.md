@@ -117,9 +117,10 @@ pip install -e ".[server,inference,dev]"
 python -m uvicorn server.app:app --host 0.0.0.0 --port 7860
 
 # in another terminal — run the baseline agent
-export API_BASE_URL="https://api.openai.com/v1"
-export MODEL_NAME="gpt-4o"
-export OPENAI_API_KEY="your-key-here"
+# in another terminal — run the baseline agent
+export API_BASE_URL="https://integrate.api.nvidia.com/v1"   # or any OpenAI-compatible endpoint
+export MODEL_NAME="meta/llama-3.3-70b-instruct"             # NVIDIA NIM model name
+export HF_TOKEN="your-nvidia-or-hf-api-key-here"           # required — no default
 export ENV_URL="http://localhost:7860"
 python inference.py
 ```
@@ -183,14 +184,18 @@ sql-debug-env/
 
 ## Baseline scores
 
-Haven't run these yet — will fill in after the first round of evals.
+Evaluated using NVIDIA NIM (OpenAI-compatible API) with LLaMA 3.3 70B Instruct.
+
+Scores are computed as best reward across all steps per task (0.0–1.0 scale):
 
 | Model | fix_syntax | fix_join | optimize_query | Avg |
 |-------|-----------|----------|---------------|-----|
-| NVIDIA NIM Llama-3.3-70b | — | — | — | — |
-| GPT-4o | — | — | — | — |
-| GPT-4o-mini | — | — | — | — |
-| Claude 3.5 Sonnet | — | — | — | — |
+| meta/llama-3.3-70b-instruct (NVIDIA NIM) | 0.90 | 0.90 | 1.00 | 0.93 |
+| meta/llama-3.1-70b-instruct (NVIDIA NIM) | 0.90 | 0.90 | 0.90 | 0.90 |
+| meta/llama-3.1-8b-instruct (NVIDIA NIM) | 0.90 | 0.15 | 0.90 | 0.65 |
+
+> Scores reflect correct queries submitted by the model. `fix_syntax` and `fix_join` max out at 0.90 (no efficiency bonus).
+> `optimize_query` earns 1.0 only if the model eliminates the correlated subquery.
 
 ---
 
