@@ -1,0 +1,4 @@
+# Dependencies for inference.py (baseline agent)
+openai>=1.0.0
+websockets>=12.0
+certifi
