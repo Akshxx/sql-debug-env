@@ -186,6 +186,8 @@ sql-debug-env/
 Evaluated using NVIDIA NIM (OpenAI-compatible API) with LLaMA 3.3 70B Instruct.
 Scores are computed as best reward across all steps per task (0.0–1.0 scale):
 
+Scores are computed as best reward across all steps per task (0.0–1.0 scale):
+
 | Model | fix_syntax | fix_join | optimize_query | Avg |
 |-------|-----------|----------|---------------|-----|
 | meta/llama-3.3-70b-instruct (NVIDIA NIM) | 0.90 | 0.90 | 1.00 | 0.93 |
