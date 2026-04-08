@@ -151,7 +151,7 @@ class SQLDebugEnvironment(Environment[SQLAction, SQLObservation, SQLState]):
             error_message=err,
             result_preview=preview,
             current_row_count=current_count,
-            reward_value=0.0,
+            reward_value=0.01,   # strictly > 0.0 — hackathon requires open interval (0, 1)
             is_done=False,
         )
 

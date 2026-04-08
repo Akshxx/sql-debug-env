@@ -1,7 +1,7 @@
 """
 Grading logic for submitted SQL queries.
 
-We compute a 4-part reward score between 0 and 1:
+We compute a 4-part reward score strictly between 0 and 1 (exclusive):
   - 0.15 for syntax (does it even parse?)
   - 0.55 for row-level F1 (how many right rows did you get?)
   - 0.20 exact match bonus (nailed it perfectly)
@@ -94,7 +94,8 @@ def grade(
 ) -> tuple[float, dict[str, Any]]:
     """Grade a submitted query against the reference answer.
 
-    Returns (score, info) where score is 0-1 and info has
+    Returns (score, info) where score is strictly in the open interval
+    (0.0, 1.0) — i.e. never exactly 0.0 or 1.0 — and info has
     the per-component breakdown for debugging.
     """
     info: dict[str, Any] = {
@@ -122,13 +123,13 @@ def grade(
     except Exception as e:
         info["error_message"] = str(e)
         # No point checking anything else if the syntax is broken
-        return max(0.0, min(score, 1.0)), info
+        return max(0.01, min(score, 0.99)), info
 
     # --- Run both queries ---
     submitted_rows, submit_err = _run_query(conn, submitted_query)
     if submit_err:
         info["error_message"] = submit_err
-        return max(0.0, min(score, 1.0)), info
+        return max(0.01, min(score, 0.99)), info
 
     expected_rows, _ = _run_query(conn, correct_query)
 
@@ -157,4 +158,7 @@ def grade(
             info["efficiency_score"] = 0.10
             score += 0.10
 
-    return round(max(0.0, min(score, 1.0)), 4), info
+    # Clamp to strictly open interval (0.0, 1.0) — hackathon requires this.
+    # Minimum 0.01: a syntactically valid query earns at least a tiny reward.
+    # Maximum 0.99: no query is considered "perfect" by the grader.
+    return round(max(0.01, min(score, 0.99)), 4), info
